@@ -232,7 +232,7 @@ function checkPnpmWorkspace() {
         key.endsWith(":registry") ||
         key.startsWith("@") ||
         key.includes(":_authToken") ||
-        ["always-auth", "email", "certfile", "keyfile"].includes(key);
+        ["always-auth", "email", "certfile", "keyfile", "loglevel"].includes(key);
       if (!allowed) {
         fail(`.npmrc key "${key}" belongs in pnpm-workspace.yaml (pnpm 11+)`);
       }
