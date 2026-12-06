@@ -227,7 +227,8 @@
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.json && cp src/styles/*.css dist/",
-    "check": "tsc --noEmit -p tsconfig.json && tsc -p playground/tsconfig.json",
+    "verify:conventions": "node scripts/verify-repository-conventions.mjs",
+    "check": "tsc --noEmit -p tsconfig.json && tsc -p playground/tsconfig.json && pnpm verify:conventions",
     "test": "node --test tests/*.test.mjs",
     "playground": "vite --config playground/vite.config.ts",
     "playground:build": "vite build --config playground/vite.config.ts"
